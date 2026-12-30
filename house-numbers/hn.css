@@ -1,0 +1,29 @@
+/* House numbers page only. The preview uses one picture per colour of the digits 0 to 9, each digit 75 x 150 mm. */
+.hn .maker .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(12px,3vw,40px) 0}
+.wall{container-type:inline-size;position:relative;aspect-ratio:5/4;background:#c9c5bd url(wall.jpg) center/cover;display:grid;place-items:center;overflow:hidden}
+/* the wall picture is 420 mm across: 150 mm tall = 35.7% of its width */
+.plaque{display:flex;height:35.7cqw;filter:drop-shadow(1.6cqw 1.8cqw 1.1cqw rgba(52,46,40,.5))}
+.plaque i{width:17.86cqw;height:100%;background-repeat:no-repeat;background-size:1000% 100%}
+.pick{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.pick h1{font-size:clamp(1.7rem,3vw,2.5rem)}
+.pick #num{font-family:var(--serif);font-size:2.2rem;line-height:1.1;width:5.2ch;padding:8px 14px}
+.pick fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.pick legend{font-size:.93rem;padding:0;margin-bottom:8px}
+.sw{flex-direction:row;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:400}
+.sw input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.sw i{width:32px;height:32px;border-radius:50%;outline:1px solid transparent;outline-offset:3px}
+.sw input:checked + i{outline:2px solid var(--ink)}
+.sw input:focus-visible + i{outline:3px solid var(--ink);outline-offset:5px}
+.price b{font-family:var(--serif);font-weight:400;font-size:2rem;margin-right:10px}
+.door{margin:0}.door img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.door figcaption{margin-top:10px;color:var(--muted);font-size:.85rem}
+.pairpic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.chosen{font-family:var(--serif);font-size:1.5rem;line-height:1.3}
+.hn .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.hn #r-done:focus{outline:none}
+@media (max-width:860px){
+  .hn .maker .wrap{grid-template-columns:minmax(0,1fr)}
+  .wall{margin-inline:calc(-1*var(--gutter))}
+  .door img{aspect-ratio:5/4}
+}
+@media (max-width:520px){.pick .btn{width:100%;text-align:center}}
