@@ -27,4 +27,4 @@
   .door img{aspect-ratio:5/4}
 }
 @media (max-width:520px){.pick .btn{width:100%;text-align:center}}
-.dull{text-align:left;margin:clamp(28px,4vw,48px) 0 6px}
+.plain > .wrap > .dull{text-align:left;margin:clamp(28px,4vw,48px) 0 6px}
