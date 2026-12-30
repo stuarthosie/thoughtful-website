@@ -1,26 +1,33 @@
 (function(){
   /* Same Web3Forms key as site.js: reservations are emailed to the firm's inbox. */
   var KEY = "15971d74-013d-495a-9956-acf8b0bc31f1";
-  var PRICE = {1:"£38", 2:"£48", 3:"£58"}, NAMES = {rust:"rust red", teal:"sea teal", ochre:"ochre"};
+  var PRICE = {sand:["£59", "£69", "£79"], char:["£49", "£59", "£69"]}, NAMES = {sand:"sand with green numbers", char:"plain charcoal"}, PIC = {};
   var $ = function(id){ return document.getElementById(id); };
   var num = $("num"), wall = $("wall"), plaque = $("plaque"), form = $("res"), err = $("r-err"), go = $("r-go"), sending = false;
   var from = (new URLSearchParams(location.search).get("from") || "").replace(/[^\w-]/g, "").slice(0, 30);
 
   function colour(){ return document.querySelector('[name="colour"]:checked').value; }
-  function summary(){ return "Number " + num.value + " in " + NAMES[colour()] + ", " + PRICE[num.value.length]; }
+  function summary(){ return "Number " + num.value + ", " + NAMES[colour()] + ", " + PRICE[colour()][num.value.length - 1]; }
+  /* One tall picture per finish: 20 mm top, digits 0 to 9 at 98 mm each, 20 mm bottom. Cut out the parts and stack them. */
+  function block(v, c){
+    var n = v.length, tall = 40 + 98 * n, pic = PIC[c];
+    plaque.style.display = n ? "" : "none";
+    if (!n) return;
+    if (!pic) { pic = PIC[c] = new Image(); pic.onload = draw; pic.src = "digits-" + c + ".jpg"; }
+    if (!pic.naturalWidth) return;
+    var k = pic.naturalHeight / 1020, w = pic.naturalWidth, g, y = 0;
+    plaque.width = w; plaque.height = Math.round(tall * k); plaque.style.height = tall / 4.2 + "cqw";
+    g = plaque.getContext("2d");
+    function part(from, mm){ var h = Math.round((y + mm) * k) - Math.round(y * k); g.drawImage(pic, 0, Math.round(from * k), w, h, 0, Math.round(y * k), w, h); y += mm; }
+    part(0, 20); v.split("").forEach(function(d){ part(20 + 98 * d, 98); }); part(1000, 20);
+  }
   function draw(){
     num.value = num.value.replace(/\D/g, "").slice(0, 3);
     var v = num.value, c = colour(), n = v.length;
-    plaque.textContent = "";
-    v.split("").forEach(function(d){
-      var i = document.createElement("i");
-      i.style.backgroundImage = "url(digits-" + c + ".jpg)";
-      i.style.backgroundPosition = (d / 9 * 100) + "% 0";
-      plaque.appendChild(i);
-    });
-    wall.setAttribute("aria-label", n ? "Number " + v + " in " + NAMES[c] + " concrete on a pale wall" : "A pale wall with no number yet");
-    $("price").textContent = n ? PRICE[n] : "From £38";
-    $("size").textContent = (n ? n * 75 + " × 150 mm, " : "") + "UK mainland delivery included";
+    block(v, c);
+    wall.setAttribute("aria-label", n ? "Number " + v + ", " + NAMES[c] + ", on a pale wall" : "A pale wall with no number yet");
+    $("price").textContent = n ? PRICE[c][n - 1] : "From " + PRICE[c][0];
+    $("size").textContent = (n ? "128 × " + (40 + 98 * n) + " mm, " : "") + "UK mainland delivery included";
     $("chosen").textContent = n ? summary() : "Type your number first";
   }
   num.addEventListener("input", draw);
